@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSBAP02 Black — Simulation &amp; CAD Tools Guide</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --accent: #0284c7;
+    --accent2: #0f766e;
+    --accent3: #ea580c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #115e59 100%);
+    color: #f8fafc;
+    padding: 38px 28px 34px;
+    border-bottom: 4px solid #2dd4bf;
+  }
+  .container {
+    max-width: 1520px;
+    width: 96%;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .hero-kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5eead4;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0;
+    max-width: 920px;
+    color: #cbd5e1;
+    font-size: 15.5px;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+  }
+  main { padding: 28px 0 56px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+  }
+  h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .section-lead {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .flow-step {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-top: 4px solid #0284c7;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .flow-step.s2 { border-top-color: #0d9488; }
+  .flow-step.s3 { border-top-color: #ea580c; }
+  .flow-step.s4 { border-top-color: #6366f1; }
+  .flow-num {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #475569;
+  }
+  .flow-step h3 {
+    margin: 4px 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .flow-step p {
+    margin: 0;
+    font-size: 13.3px;
+    color: #334155;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 16px;
+  }
+  .story-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #fcfdff;
+  }
+  .story-card h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .story-card p {
+    margin: 0 0 8px;
+    font-size: 13.6px;
+    color: #334155;
+  }
+  .story-card p:last-child { margin-bottom: 0; }
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-sol { background: #e0f2fe; color: #075985; }
+  .b-gen { background: #d1fae5; color: #065f46; }
+  .b-pip { background: #ffedd5; color: #9a3412; }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  thead th {
+    text-align: left;
+    padding: 10px 10px;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  tbody td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:hover { background: #f8fafc; }
+  code {
+    background: rgba(15,23,42,0.06);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.91em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 18px;
+  }
+  .callout {
+    border-left: 4px solid #0d9488;
+    background: #f0fdfa;
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 13.8px;
+    color: #134e4a;
+  }
+  .callout.blue {
+    border-left-color: #0284c7;
+    background: #f0f9ff;
+    color: #0c4a6e;
+  }
+  .callout h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
+  .callout ul { margin: 6px 0 0; padding-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12.5px;
+    margin-top: 12px;
+  }
+  @media print {
+    body { background: white; }
+    .card, .story-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-kicker">SSBAP02 Black &bull; Engineering Toolchain &amp; Methodology</div>
+    <h1>Simulation, FEA &amp; Parametric CAD Tools Guide</h1>
+    <p>Documentation for the custom Python physics solvers, nonlinear elastic-plastic beam FEA scripts, dynamic launch simulators, and watertight manifold CAD generators archived in <code>sim_tools/</code>&mdash;and how each tool drove the design of <strong>SSBAP02_Black_clean.3mf</strong>.</p>
+    <div class="meta-bar">
+      <span class="meta-pill">19 Python Tools</span>
+      <span class="meta-pill">2D Corotational Elastic-Plastic FEA</span>
+      <span class="meta-pill">Chamber-Guided Buckling &amp; Launch Physics</span>
+      <span class="meta-pill">Manifold3D Watertight Boolean CAD</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>End-to-End Engineering Workflow</h2>
+    <p class="section-lead">Instead of guessing print geometry by trial and error, every part in <code>SSBAP02_Black_clean.3mf</code> passed through a four-stage physics-to-slicer pipeline.</p>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-num">Stage 1 &bull; Nonlinear FEA</div>
+        <h3>Elastic-Plastic Compression</h3>
+        <p>Corotational 2D fiber-section beam solvers (<code>audit_plastic.py</code>, <code>explore_fast_springs.py</code>, <code>opt_diadart_pla.py</code>) compress each candidate <code>10.55 mm</code> and unload it to compute true recoverable energy <code>U_rec</code>, permanent set, peak tensile strain, and compressed envelope width.</p>
+      </div>
+      <div class="flow-step s2">
+        <div class="flow-num">Stage 2 &bull; Launch Dynamics</div>
+        <h3>Chamber Wall &amp; Straightness Sim</h3>
+        <p>Dynamic release and Monte Carlo scatter tools (<code>sim_sideways.py</code>, <code>mc_straight.py</code>) model tight printed <code>Object_17</code> chamber walls (<code>11.15 mm</code>, <code>&mu; = 0.28</code>), sideways shear whip, barrel bounce, yaw, and spin to separate real exit speed from paper numbers.</p>
+      </div>
+      <div class="flow-step s3">
+        <div class="flow-num">Stage 3 &bull; Parametric CAD</div>
+        <h3>Watertight Manifold Generation</h3>
+        <p>Shapely + <code>manifold3d</code> + <code>trimesh</code> generators (<code>generators/*.py</code>) build exact watertight STLs, verify inter-cell and tail-to-cell-#0 clearances at full compression, and verify mechanism fits against stock receiver/magwell meshes.</p>
+      </div>
+      <div class="flow-step s4">
+        <div class="flow-num">Stage 4 &bull; Slicer Audit</div>
+        <h3>3MF Assembly &amp; CLI Slicing</h3>
+        <p><code>make_clean_3mf.py</code> packages the final 10-plate project, verified structurally and CLI-sliced in Bambu Studio (H2D, 0.4&nbsp;mm nozzle) to inspect actual Arachne/Classic toolpaths and first-layer brims before printing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How the Simulation Tools Shaped the Final Design</h2>
+    <p class="section-lead">Six concrete engineering breakthroughs discovered directly through these scripts:</p>
+    <div class="story-grid">
+
+      <div class="story-card">
+        <h3>1. Refuting Elastic-Only Myths &amp; Finding Real Recoverable Energy</h3>
+        <p>Linear elastic models wildly over-predicted plastic spring energy because real FDM polymers yield at 1.7&ndash;2.6% strain. Building the 25-fiber asymmetric elastic-plastic solver (<code>audit_plastic.py</code>, <code>explore_fast_springs.py</code>) with Winkler curved-beam kinematics modeled full <em>load &rarr; plastic yield &rarr; unload</em> cycles, revealing true post-first-shot recoverable energy <code>U_rec</code> and permanent set across PLA, PETG, and PC.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>2. Diagnosing S-Bend Sideways Whip &amp; Wall Wedging</h3>
+        <p>Real test shots veered hard left/right and early wide 8-leg springs misfired 8/10 times. Running <code>sim_sideways.py</code> and <code>mc_straight.py</code> exposed two distinct failure modes: wide bends wedged sideways into tight <code>11.15 mm</code> printed chambers (generating <code>160&ndash;185 N</code> friction spikes), and every serpentine S-bend (5 bends on one side, 4 on the other) creates unavoidable sideways shear &amp; torque on release, whipping the dart into the barrel wall.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>3. Inventing the Mirror-Symmetric <code>DiaDart</code> Diamond Helix</h3>
+        <p>Generalizing the corotational solver from single-chain meanders to arbitrary closed-loop 2D beam networks (<code>opt_diadart_pla.py</code>, <code>build_diadart_petg_pc_mag.py</code>) let us test mirror-symmetric ovals, waves, and rounded-diamond double-helices. The diamond chain achieved identically <code>0.00 N</code> sideways shear, stayed <code>10.25&ndash;10.44 mm</code> wide at full compression (<code>0 N</code> wall friction), and delivered laser-straight flight.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>4. Flank-Tapering &amp; Constant-Stress Square-Root Law for PC, PLA &amp; Hot PC</h3>
+        <p>Inspecting element-by-element bending strain revealed that a fixed-ended diamond arch has zero moment at <code>y = b/2</code> and peak moment at <code>y = 0</code> and <code>y = b</code>. Applying the exact constant-stress square-root beam law <code>t(y) = max(t_min, t_max&middot;&radic;(|y&minus;b/2|/(b/2)))</code> in <code>opt_hotpc_const_stress.py</code> and validating chamber-guided buckling stability in <code>opt_hotpc_chamber.py</code> (with a <code>0.30 N</code> lateral kick inside <code>11.15 mm</code> walls) plus a hollowed weight-relieved arrowhead pushed <code>DiaDart_HotPC_9c</code> (Plate 10) to <code>~19.3 m/s</code> (2.0&times; stock) at <code>0.59 mm</code> set and just <code>1.0 N</code> wall force.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>5. Optimizing Neutral-Position Trigger Return Torque (<code>Object_4</code>)</h3>
+        <p>When stiff dart heads began sliding past the trigger catch on load, <code>opt_object4_corot.py</code> and <code>build_strong_object4.py</code> simulated the exact slot boundaries inside the receiver and solved for a spring geometry that fits cleanly in the notches while delivering high upward preload torque at the neutral catch angle without overstressing PETG at full trigger pull.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>6. Mesh-to-Mesh Fit Verification (Bolt, Upright Mag &amp; Catch Hole)</h3>
+        <p>Using <code>trimesh</code> cross-sections and <code>manifold3d</code> booleans against the actual receiver (<code>Object_18</code>), chamber (<code>Object_17</code>), grip (<code>Object_16</code>), and mag catch (<code>Object_13</code>) meshes caught subtle clearance bugs before printing: verifying <code>HeavyDuty_Bolt_PLA</code>&rsquo;s exact <code>4.12 mm</code> chamber nose &amp; rear-wall retraction clearance, widening the magazine&rsquo;s #10 rubber-band channels + barb inside the <code>16 &times; 38.6 mm</code> envelope, and discovering that widening DiaDart tails to <code>9.90 mm</code> straddles the <code>8.40 mm</code> mag catch hole.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Core Physics &amp; FEA Solvers (<code>sim_tools/solvers/</code>)</h2>
+    <p class="section-lead">Nonlinear structural mechanics and launch-dynamics engines used to evaluate and optimize spring topologies.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Script</th>
+            <th>Category</th>
+            <th>Physics Model &amp; Capabilities</th>
+            <th>Role in Design</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>solvers/fe.py</code></td>
+            <td><span class="badge b-sol">Base FEA</span></td>
+            <td>2D corotational Euler-Bernoulli beam finite-element solver, stock meander centerline generator, and penalty chamber-wall contact.</td>
+            <td>Foundational elastic solver &amp; baseline geometry definitions shared by downstream spring audits.</td>
+          </tr>
+          <tr>
+            <td><code>solvers/audit_plastic.py</code></td>
+            <td><span class="badge b-sol">Elastic-Plastic FEA</span></td>
+            <td>21-fiber through-thickness elastic-plastic beam solver with Winkler curved-beam kinematics; runs full load + unload cycle to measure <code>U_rec</code> and permanent set.</td>
+            <td>Audited early spring proposals, proving linear-elastic energy claims ignored permanent yielding and showing real first-shot vs. steady-state performance.</td>
+          </tr>
+          <tr>
+            <td><code>solvers/explore_fast_springs.py</code></td>
+            <td><span class="badge b-sol">Topology Sweep</span></td>
+            <td>25-fiber asymmetric tension/compression yield solver (<code>&sigma;<sub>yt</sub> &ne; &sigma;<sub>yc</sub></code>) sweeping meander leg counts, tapers, and multi-cell bow chains.</td>
+            <td>Established Bambu TDS material curves (PLA/PETG/PC) and quantified stock PLA vs. stock PETG baselines and tapered meander limits.</td>
+          </tr>
+          <tr>
+            <td><code>solvers/sim_sideways.py</code></td>
+            <td><span class="badge b-sol">2D Launch Dynamics</span></td>
+            <td>Simulates spring release inside a tight printed <code>Object_17</code> chamber (<code>11.15 mm</code>, <code>&mu; = 0.28</code>) and barrel exit, tracking wall normal force, yaw angle, and spin rate.</td>
+            <td>Explained why wide 8-leg springs misfired (chamber wedging) and why asymmetric S-bends hooked left/right, setting the <code>11.15 mm</code> realistic exit-velocity benchmark.</td>
+          </tr>
+          <tr>
+            <td><code>solvers/mc_straight.py</code></td>
+            <td><span class="badge b-sol">Monte Carlo</span></td>
+            <td>Perturbs chamber width, friction coefficient, and release eccentricity across randomized runs to quantify shot-to-shot consistency and scatter.</td>
+            <td>Confirmed that reducing chamber wall contact and eliminating sideways shear is essential for consistent straight trajectories.</td>
+          </tr>
+          <tr>
+            <td><code>solvers/opt_diadart_pla.py</code></td>
+            <td><span class="badge b-sol">Network FEA</span></td>
+            <td>General 2D corotational elastic-plastic beam-network solver for closed-loop mirror-symmetric diamond chains with continuous flank tapering and Shapely inter-cell collision checks.</td>
+            <td>Optimized the 12-cell tapered <code>DiaDart_PLA_12c</code> (<code>0.74/0.45/0.70 mm</code>), keeping strain (<code>3.38%</code>) and set (<code>0.84 mm</code>) lower than Stock PLA while gaining +35% speed.</td>
+          </tr>
+          <tr>
+            <td><code>solvers/opt_hotpc_const_stress.py</code></td>
+            <td><span class="badge b-sol">Const-Stress FEA</span></td>
+            <td>Implements the exact symmetric midpoint constant-stress square-root taper <code>t(y) = max(t_min, t_max&middot;&radic;(|y&minus;b/2|/(b/2)))</code> with backtracking line-search Newton-Raphson convergence.</td>
+            <td>Discovered the uniform-strain diamond profile that jumped Hot PC energy from ~135 to 157&ndash;180&nbsp;N&middot;mm while exposing free-space column buckling limits.</td>
+          </tr>
+          <tr>
+            <td><code>solvers/opt_hotpc_chamber.py</code></td>
+            <td><span class="badge b-sol">Chamber Buckling</span></td>
+            <td>2D corotational elastic-plastic network solver with penalty <code>11.15 mm</code> chamber wall contact and a deliberate <code>Fy = 0.30 N</code> mid-span lateral perturbation; integrates exact friction loss <code>W_fric</code> (&mu; = 0.28).</td>
+            <td>Proved <code>DiaDart_HotPC_9c</code> stays rock-solid inside <code>Object_17</code> with only <code>1.0 N</code> wall force (<code>0.3%</code> friction loss) and mapped the final <code>~19.3 m/s</code> Pareto frontier.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Parametric CAD &amp; Verification Generators (<code>sim_tools/generators/</code>)</h2>
+    <p class="section-lead">Scripts that generate the exact watertight STL parts inside <code>SSBAP02_Black_clean.3mf</code> and produce visual clearance/FEA verification plots.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Script</th>
+            <th>Output Part(s)</th>
+            <th>What It Builds &amp; Verifies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>generators/build_diadart_petg_pc_mag.py</code></td>
+            <td><span class="badge b-gen">Plates 1, 6, 7 &amp; 8</span><br><code>DiaDart_PETG_10c</code>, <code>DiaDart_PC_11c</code>, upright <code>Object_1</code></td>
+            <td>Generates the final PETG (10-cell uniform) and PC (11-cell tapered) DiaDarts with <code>9.90 mm</code> anti-snag rail-glider tails, runs full elastic-plastic FEA + compressed cell-#0 gap verification, and builds the upright zero-support <code>Object_1</code> mag with widened #10 rubber-band channels, retention barb, and <code>0.45 mm &times; 45&deg;</code> internal catch-hole chamfers.</td>
+          </tr>
+          <tr>
+            <td><code>generators/build_diadart_pla.py</code></td>
+            <td><span class="badge b-gen">Plate 9</span><br><code>DiaDart_PLA_12c</code></td>
+            <td>Exports watertight <code>DiaDart_PLA.stl</code> &amp; <code>_rot90.stl</code> (12-cell tapered <code>0.74/0.45/0.70 mm</code>, <code>9.90 mm</code> tail), verifies exact STL mass (<code>0.839 g</code>), compressed width (<code>10.44 mm</code>), and cell/tail gaps.</td>
+          </tr>
+          <tr>
+            <td><code>generators/build_diadart_hotpc.py</code></td>
+            <td><span class="badge b-gen">Plate 10</span><br><code>DiaDart_HotPC_9c</code></td>
+            <td>Exports watertight <code>DiaDart_HotPC.stl</code> &amp; <code>_rot90.stl</code> (9-cell constant-stress &radic;taper <code>0.90/0.48/0.90 mm</code>, weight-relieved hollowed arrowhead, <code>9.90 mm</code> tail), verifying true STL mass (<code>0.722 g</code>), chamber wall force (<code>1.0 N</code>), and clearances (<code>+0.22 / +0.11 mm</code>).</td>
+          </tr>
+          <tr>
+            <td><code>generators/build_heavy_duty_bolt.py</code></td>
+            <td><span class="badge b-gen">Plate 2</span><br><code>HeavyDuty_Bolt_PLA</code></td>
+            <td>Builds the monolithic one-piece flat-printed PLA bolt + charging paddle with exact <code>4.12 mm</code> chamber nose and <code>4.10 &times; 4.50 mm</code> slot neck, plotting both stroke extremes against <code>Object_17</code> and <code>Object_18</code> meshes.</td>
+          </tr>
+          <tr>
+            <td><code>generators/opt_object4_corot.py</code><br><code>generators/build_strong_object4.py</code></td>
+            <td><span class="badge b-gen">Plate 4</span><br><code>Object_4</code> trigger spring</td>
+            <td>Corotational FEA optimizer and STL builder for the high-neutral-torque PETG trigger return spring, ensuring crisp slot seating and reliable catch retention under 21&nbsp;N dart loads.</td>
+          </tr>
+          <tr>
+            <td><code>generators/build_crisp_trigger.py</code></td>
+            <td><span class="badge b-gen">Plate 3</span><br><code>Object_2_crisp_trigger</code></td>
+            <td>Generates the crisp-release trigger geometry matched to the exact bounding box and pivot pin of stock <code>Object_2</code> inside Plate 3&rsquo;s accent assembly.</td>
+          </tr>
+          <tr>
+            <td><code>generators/build_straight_barrel.py</code></td>
+            <td><span class="badge b-gen">Plate 1</span><br><code>Object_19_StraightBarrel</code></td>
+            <td>Boolean-machines the clean, straight <code>12.8 &times; 5.40 mm</code> smooth bore directly into the drop-in <code>Object_19</code> housing.</td>
+          </tr>
+          <tr>
+            <td><code>generators/build_mag_upright_follower.py</code></td>
+            <td><span class="badge b-gen">Plates 1, 3 &amp; 6</span><br><code>Object_1_follower_wide</code></td>
+            <td>Widens the magazine follower&rsquo;s #10 rubber-band channels (<code>1.2 &rarr; 2.2 mm</code>) and deepens side slots (<code>1.0 &rarr; 1.3 mm</code>) alongside the original upright magazine upgrade.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. 3MF Assembly &amp; Reporting Pipeline (<code>sim_tools/3mf_pipeline/</code>)</h2>
+    <p class="section-lead">Automation scripts that assemble the final Bambu Studio project and generate the velocity report and charts.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Script</th>
+            <th>Category</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>3mf_pipeline/make_clean_3mf.py</code></td>
+            <td><span class="badge b-pip">3MF Spec Builder</span></td>
+            <td>Transforms an extracted <code>spec.json</code> into the consolidated clean plate layout (replacing stock parts in place, deleting obsolete bolt/pin parts, preserving per-object slicer settings).</td>
+          </tr>
+          <tr>
+            <td><code>3mf_pipeline/make_chart_clean.py</code></td>
+            <td><span class="badge b-pip">Charting</span></td>
+            <td>Renders the 180-DPI two-panel comparison figure (real vs. ideal exit velocity + recoverable energy &amp; permanent set across Stock PLA, Stock PETG, and all 3 DiaDart polymers).</td>
+          </tr>
+          <tr>
+            <td><code>3mf_pipeline/write_docs.py</code></td>
+            <td><span class="badge b-pip">Report Generator</span></td>
+            <td>Embeds the comparison chart as base64 into the self-contained <code>SSBAP02_Dart_Velocities.html</code> report and writes the companion <code>SSBAP02_Dart_Velocities.md</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="callout blue">
+      <h3>Material Constants Used Across All Solvers (Bambu X&ndash;Y TDS)</h3>
+      <ul>
+        <li><strong>Bambu PLA Basic:</strong> Flexural <code>E = 2750 MPa</code>, <code>&sigma;<sub>yt</sub> = 46 MPa</code>, <code>&sigma;<sub>yc</sub> = 66 MPa</code>, <code>&rho; = 1.24 g/cm&sup3;</code>. High stiffness; yields near 1.7% strain and creeps if left compressed.</li>
+        <li><strong>Bambu PETG Basic:</strong> Flexural <code>E = 1950 MPa</code>, <code>&sigma;<sub>yt</sub> = 51 MPa</code>, <code>&sigma;<sub>yc</sub> = 62 MPa</code>, <code>&rho; = 1.25 g/cm&sup3;</code>. Ductile and forgiving up to ~5% bending strain.</li>
+        <li><strong>Bambu PC:</strong> Flexural <code>E = 2310 MPa</code>, <code>&sigma;<sub>yt</sub> = 58 MPa</code>, <code>&sigma;<sub>yc</sub> = 78 MPa</code>, <code>&rho; = 1.20 g/cm&sup3;</code>, tensile break limit <code>&approx; 3.8%</code>. Highest elastic resilience and lowest permanent set when kept below 3.6% strain.</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <h3>Running the Tools Locally</h3>
+      <p style="margin:0 0 8px;">Install dependencies into a Python 3.10+ virtual environment:</p>
+      <pre><code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r sim_tools/requirements.txt</code></pre>
+      <p style="margin:8px 0 0;font-size:13px;"><strong>Path note:</strong> Several scripts reference the original scratch working directory for input template STLs and output PNGs; adjust the <code>base</code> / <code>OUT</code> path constants at the top of a script before re-running standalone.</p>
+    </div>
+  </section>
+
+  <footer>
+    SSBAP02 Black Simulation Archive &bull; Companion to <code>SSBAP02_Black_clean.3mf</code> and <code>SSBAP02_Dart_Velocities.html</code>
+  </footer>
+
+</main>
+</body>
+</html>
