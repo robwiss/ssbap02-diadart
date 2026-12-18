@@ -9,6 +9,10 @@ High-velocity, straight-shooting **mirror-symmetric diamond darts (`DiaDart`)** 
 
 ---
 
+**Interactive Reports (GitHub Pages):**
+- [Dart Velocities & Design Changes Guide](https://robwiss.github.io/ssbap02-diadart/)
+- [Simulation, FEA & Parametric CAD Tools Guide](https://robwiss.github.io/ssbap02-diadart/sim-tools.html)
+
 ## Performance Overview
 
 ![Exit Velocity and Stored Energy Comparison](assets/dart_velocity_chart.png)
