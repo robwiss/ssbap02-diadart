@@ -38,7 +38,7 @@ Every upgrade is 100% drop-in compatible with the standard SSBAP-02 frame (no st
 2. **Anti-Snag `9.90 mm` Rail-Glider Dart Tails (Plates 7–10):** Widened rear bolt-pusher bars straddle the `8.40 mm` magazine catch window with `+0.75 mm` solid rail support per side—eliminating catch-hole feeding jams even in stock magazines.
 3. **Heavy-Duty One-Piece PLA Bolt (`HeavyDuty_Bolt_PLA` — Plate 2):** Replaces the 3-piece stock bolt (`Object_8` + knob + locking pin) with a monolithic flat-printed PLA bolt & ergonomic charging paddle (`8` walls, `100%` infill, zero supports), retaining the full `4.12 mm` chamber nose and `2.5–4.4×` safety factor up to `31.4 N`.
 4. **High-Neutral-Torque Trigger Return Spring & Crisp Trigger (Plates 3 & 4):** Upgraded PETG `Object_4` seats cleanly in its slots with stronger upward preload at rest, paired with `Object_2_crisp_trigger` (`4` walls).
-5. **Upright Zero-Support Magazine & Wide-Band Follower (Plates 1, 3 & 6):** Oriented upside-down on the feed lips (`10 mm` brim, **zero supports**), with widened `#10` rubber-band channels + `0.40 mm` retention barb and `0.45 mm × 45°` internal anti-snag chamfers on the catch hole.
+5. **Band-Free 3D-Printed Magazine Spring & Quick-Load Hold-Open System (Plates 1, 3, 4 & 6):** Replaces snapping `#10` rubber bands with an FEA-verified 11-leg full-width PETG serpentine spring (`MagSpring_PETG`, 2× on Plate 4: `0.43 N` last dart → `2.06 N` / `0.46 lbf` at **17 darts**, `0.000%` plastic strain, zero wall hits), a top-down zero-support slim `5.0 mm` follower (`Follower_SpringLoad`) with open spring bay & compliant in-plane squeeze-latch thumb-tabs (`1.32%` strain), and upright zero-support `Object_1_mag_bandfree` with `45°` self-supporting quick-load hold-open catch nubs (lock open hands-free, drop 17 darts straight in, pinch to release!) plus retained `#10` band channels and `0.45 mm × 45°` internal catch-hole chamfers.
 6. **Smooth Straight-Bore Drop-In Barrel (`Object_19_StraightBarrel` — Plate 1):** Clean `12.8 × 5.40 mm` straight bore that eliminates muzzle rub.
 
 ---
@@ -50,7 +50,7 @@ Every upgrade is 100% drop-in compatible with the standard SSBAP-02 frame (no st
 | [`SSBAP02_Black_clean.3mf`](SSBAP02_Black_clean.3mf) | Print-ready 10-plate Bambu Studio project (Bambu Lab H2D, `0.4 mm` nozzle, verified & CLI-sliced) |
 | [`docs/SSBAP02_Dart_Velocities.md`](docs/SSBAP02_Dart_Velocities.md) | Full Markdown velocity, design-change, and 10-plate print guide |
 | [`docs/SSBAP02_Dart_Velocities.html`](docs/SSBAP02_Dart_Velocities.html) | Self-contained visual HTML report (wide viewport, embedded chart) |
-| [`sim_tools/`](sim_tools/) | All 19 Python FEA solvers, launch dynamics simulators, parametric CAD generators, and 3MF scripts |
+| [`sim_tools/`](sim_tools/) | All 22 Python FEA solvers, launch dynamics simulators, parametric CAD generators, and 3MF scripts |
 | [`sim_tools/README.md`](sim_tools/README.md) | Documentation of every simulation tool and how it shaped the design |
 | [`sim_tools/Simulation_Tools_Guide.html`](sim_tools/Simulation_Tools_Guide.html) | Formatted visual HTML guide to the simulation & CAD toolchain |
 | [`LICENSE.md`](LICENSE.md) | Attribution to **理基 RIKI** & CC BY-NC 4.0 / MIT licensing details |

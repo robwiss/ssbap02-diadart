@@ -45,9 +45,12 @@ All tested upgrades are consolidated directly into the 10 plates of `SSBAP02_Bla
 - **Problem:** Stock `Object_4` fit loosely in its notches and barely pushed the trigger up at rest, allowing stiffer dart heads to slide right past the catch on load.
 - **Change:** Redesigned `Object_4` (Plate 4, PETG) with properly fitted stubs and strong upward neutral preload torque so the trigger resets positively every cycle, and replaced the stock trigger inside Plate 3's white accent `Assembly` directly with `Object_2_crisp_trigger` (`4` wall loops).
 
-### 5. Upright Zero-Support Magazine & Wide-Band Follower (Plates 1, 3 & 6)
-- **Problem:** Printing `Object_1` on its side required messy internal supports, the `#10` rubber-band channels were too tight to hold bands, and the inside edges of the catch hole were sharp `90°` ledges.
-- **Change:** Replaced Plate 1's sideways magazine (and kept a spare set on Plate 6) with the upright upside-down `Object_1` (feed lips on bed, `10 mm` outer brim, **zero supports**), widened the top `#10` band pocket (`0.80 → 1.95 mm`) with a `0.40 mm` retention barb, widened side grooves (`1.40 → 2.40 mm`) and follower slots (`1.2 → 2.2 mm` on both Plate 3 and Plate 6), and added `0.45 mm × 45°` internal anti-snag chamfers on the catch hole while keeping its crisp `0.55 mm` outer `90°` catch lip.
+### 5. Band-Free 3D-Printed Magazine Spring & Quick-Load Hold-Open System (Plates 1, 3, 4 & 6)
+- **Problem:** `#10` rubber bands stiffen sharply as the magazine fills, making the last few darts hard to load and frequently snapping bands—while printing `Object_1` on its side required messy internal supports and left sharp `90°` internal catch-hole ledges.
+- **Change:** Replaced rubber bands with a complete 100% 3D-printed band-free magazine system (while retaining the widened `#10` band channels + barb for backwards compatibility):
+  - **`MagSpring_PETG` (Plate 4, 2×, PETG, Arachne, 4 walls, concentric):** 11-leg full-width symmetric serpentine leaf spring (`106 × 33 × 8.4 mm`, `0.88 mm` ribbon, `R = 0.90 mm`, `4.17 g`) resting directly on `Object_27`'s flat baseplate floor. Delivers a dead-linear feather-light load curve (`0.43 N` last dart → **`2.06 N` / `0.46 lbf` at 17 darts** in PETG; `2.44 N` in PC) with **`0.000%` plastic strain** (`2.50%` conservative Winkler inner-fiber strain, zero permanent set) and zero wall hits (`W_max = 34.9 mm < 36.2 mm`).
+  - **`Follower_SpringLoad` (Plates 3 & 6, PLA, printed top-face-down, zero supports):** Slim `5.0 mm` anti-tilt follower with an open full-length spring bay + top-bar stop rib and dual in-plane compliant squeeze-latch thumb-tabs (`1.32%` strain at `1.05 mm` pinch, `1.43 N/side`, recessed inside `±7.70 mm` to clear `Object_16` grip).
+  - **`Object_1_mag_bandfree` (Plates 1 & 6, upright upside-down, `10 mm` brim, zero supports):** Adds dual `45°` self-supporting quick-load hold-open catch nubs at `Z = 70.4 mm`—pull the follower down until it clicks locked, drop **17 darts** straight in with zero resistance, then pinch the tabs to release. Retains the `0.45 mm × 45°` internal catch-hole chamfers and widened `#10` band channels.
 
 ### 6. Smooth Straight-Bore Barrel & Cleaned Pin Set (Plates 1 & 5)
 - **Problem:** Tight/stepped barrels risked rubbing dart flanks on exit, and earlier edits left 3 extra duplicate `Object_15` pins plus an obsolete bolt-knob pin on the Pins plate.
@@ -59,12 +62,12 @@ All tested upgrades are consolidated directly into the 10 plates of `SSBAP02_Bla
 
 | Plate | Name | Filament | Contents |
 | :---: | --- | --- | --- |
-| **1** | Main body & upright mag | PLA Yellow (Slot 4) | 11 parts: Receiver (`O18`), chamber (`O17`), **upright zero-support `O1` mag** (`10 mm` brim), **`O19_StraightBarrel`**, sights & trim |
+| **1** | Main body & upright mag | PLA Yellow (Slot 4) | 11 parts: Receiver (`O18`), chamber (`O17`), **upright zero-support `O1_mag_bandfree`** (`10 mm` brim, quick-load catch nubs + chamfers + `#10` channels), **`O19_StraightBarrel`**, sights & trim |
 | **2** | Grip & heavy-duty bolt | PLA Teal (Slot 1) | 5 parts: Grip (`O16`), lock rails (`O25/O26`), baseplate (`O27`), **`HeavyDuty_Bolt_PLA`** (`8` walls, `100%` infill, zero supports) |
-| **3** | Trigger, mag catch & accents | PLA White / Orange (Slots 2 & 5) | `O21` barrel screw + 5-part `Assembly` (`4` walls) with **`O2_crisp_trigger`**, **wide-band follower**, mag catch (`O13`), & trim |
-| **4** | Trigger return spring (PETG) | PETG Red (Slot 3) | Upgraded high-neutral-torque **`Object_4`** (`6` walls, concentric) + `Object_14` |
+| **3** | Trigger, mag catch & accents | PLA White / Orange (Slots 2 & 5) | `O21` barrel screw + 5-part `Assembly` (`4` walls) with **`O2_crisp_trigger`**, **`Follower_SpringLoad`** (quick-load squeeze-latch follower), mag catch (`O13`), & trim |
+| **4** | Trigger & mag springs (PETG) | PETG Red (Slot 3) | Upgraded high-neutral-torque **`Object_4`** (`6` walls) + `Object_14` + **2× `MagSpring_PETG`** (11-leg band-free mag springs for main & spare clip; Arachne, `4` walls, concentric; `27m 38s`) |
 | **5** | Pins | PLA Yellow (Slot 4) | Exact 4 needed pins: `1× Object_15` (`19.5 mm`), `1× Object_3` (`10 mm`), `2× Object_12` (`8.5 mm`) |
-| **6** | spare clip | PLA (Slots 1, 2, 4) | By-object spare magazine kit: wide-band follower, `Object_27` baseplate, upright zero-support chamfered `Object_1` mag |
+| **6** | spare clip | PLA (Slots 1, 2, 4) | By-object spare magazine kit: **`Follower_SpringLoad`** (no brim, zero supports), `Object_27` baseplate, upright zero-support **`Object_1_mag_bandfree`** (`10 mm` brim) |
 | **7** | Straight Dart PETG — 10-cell Diamond | PETG Red (Slot 3) | 20× **`DiaDart_PETG_10c`** (`9.90 mm` anti-snag tail, Arachne, 4 walls, concentric) |
 | **8** | Straight Dart PC — 11-cell Tapered Diamond | PC (Slot 6) | 20× **`DiaDart_PC_11c`** (daily PC, `3.57%` strain, `0.20 mm` set, Arachne, 4 walls; dry PC `80 °C`, `8 h`) |
 | **9** | Straight Dart PLA — 12-cell Tapered Diamond | PLA Teal (Slot 1) | 20× **`DiaDart_PLA_12c`** (12-cell tapered `0.74/0.45/0.70`, `9.90 mm` anti-snag tail, Arachne, 4 walls, concentric) |

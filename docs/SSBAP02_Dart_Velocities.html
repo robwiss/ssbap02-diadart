@@ -364,6 +364,8 @@
   </div>
 </nav>
 
+
+
 <header class="hero">
   <div class="container">
     <div class="hero-kicker">SSBAP02 Black &bull; Final Clean Build &amp; Performance Reference</div>
@@ -379,10 +381,6 @@
 </header>
 
 <main class="container">
-
-  <div class="attrib-banner">
-    <strong>Attribution &amp; License:</strong> Non-commercial remix of <strong>SSBAP 02</strong> originally created by <strong>理基 RIKI</strong> on MakerWorld (<a href="https://makerworld.com/en/models/3004670-ssbap-02#profileId-3373864" target="_blank" rel="noopener">Model #3004670</a>). All 3D model files (<code>SSBAP02_Black_clean.3mf</code>) remain under <strong>CC BY-NC 4.0</strong>; original Python simulation tools &amp; documentation are MIT-licensed.
-  </div>
 
   <section class="kpi-grid">
     <div class="kpi hot">
@@ -560,11 +558,14 @@
 
       <div class="change-item">
         <div class="change-head">
-          <h3 class="change-title">5. Upright Zero-Support Magazine &amp; Wide-Band Follower</h3>
-          <div><span class="badge b-plate">Plates 1, 3 &amp; 6</span> <span class="badge b-pla">PLA</span></div>
+          <h3 class="change-title">5. Band-Free 3D-Printed Magazine Spring &amp; Quick-Load Hold-Open System</h3>
+          <div><span class="badge b-plate">Plates 1, 3, 4 &amp; 6</span> <span class="badge b-petg">PETG</span> <span class="badge b-pla">PLA</span> <span class="badge b-star">Zero Rubber Bands</span></div>
         </div>
-        <div class="pf-row pf-prob"><span class="pf-tag">Problem</span>Printing <code>Object_1</code> on its side required messy internal supports, the #10 rubber-band channels were too tight to hold bands, and the inside edges of the catch hole were sharp <code>90&deg;</code> ledges.</div>
-        <div class="pf-row pf-fix"><span class="pf-tag">Change</span>Replaced the sideways magazine on Plate 1 (and kept a spare set on Plate 6) with the upright upside-down <code>Object_1</code> (feed lips on bed, <code>10 mm</code> outer brim, <strong>zero supports</strong>): widened top #10 band pocket (<code>0.80 &rarr; 1.95 mm</code>) + <code>0.40 mm</code> retention barb, widened side grooves (<code>1.40 &rarr; 2.40 mm</code>) and follower slots (<code>1.2 &rarr; 2.2 mm</code> on both Plate 3 and Plate 6), plus <code>0.45 mm &times; 45&deg;</code> internal anti-snag chamfers on the catch hole while preserving its crisp <code>0.55 mm</code> outer <code>90&deg;</code> catch lip.</div>
+        <div class="pf-row pf-prob"><span class="pf-tag">Problem</span>#10 rubber bands stiffen sharply as the magazine fills, making the last few darts hard to load and frequently snapping bands&mdash;while printing <code>Object_1</code> on its side needed messy internal supports and left sharp 90&deg; internal catch-hole edges.</div>
+        <div class="pf-row pf-fix"><span class="pf-tag">Change</span>Engineered a complete 100% 3D-printed band-free magazine system (while keeping the widened #10 band channels + barb for backwards compatibility):
+          <strong>(a) <code>MagSpring_PETG</code> (Plate 4, 2&times;, PETG, Arachne, 4 walls):</strong> 11-leg full-width symmetric serpentine leaf spring (<code>106 &times; 33 &times; 8.4 mm</code>, <code>0.88 mm</code> ribbon, <code>R = 0.90 mm</code>, <code>4.17 g</code>) sitting directly on <code>Object_27</code>&rsquo;s flat baseplate floor. Delivers a dead-linear feather-light load curve&mdash;<code>0.43 N</code> on the last dart to just <code>2.06 N</code> (<code>0.46 lbf</code>) at full <strong>17-dart</strong> load (<code>2.44 N</code> in PC)&mdash;with <code>0.000%</code> plastic strain (<code>2.50%</code> conservative Winkler inner-fiber strain, zero permanent set) and zero cavity wall hits (<code>W_max = 34.9 mm &lt; 36.2 mm</code>).
+          <strong>(b) <code>Follower_SpringLoad</code> (Plates 3 &amp; 6, PLA, printed top-face-down, zero supports):</strong> slim <code>5.0 mm</code> anti-tilt follower with an open full-length spring bay + top-bar stop rib and dual in-plane compliant squeeze-latch thumb-tabs (<code>1.32%</code> strain at <code>1.05 mm</code> pinch, <code>1.43 N/side</code>, recessed inside <code>&plusmn;7.70 mm</code> to clear <code>Object_16</code> grip).
+          <strong>(c) <code>Object_1_mag_bandfree</code> (Plates 1 &amp; 6, upright upside-down, 10&nbsp;mm brim, zero supports):</strong> adds dual <code>45&deg;</code> self-supporting quick-load hold-open catch nubs at <code>Z = 70.4 mm</code>&mdash;pull the follower down until it clicks locked, drop <strong>17 darts</strong> straight in with zero resistance, then pinch the tabs to release! Retains the <code>0.45 mm &times; 45&deg;</code> internal catch-hole chamfers and widened #10 band channels.</div>
       </div>
 
       <div class="change-item">
@@ -597,7 +598,7 @@
             <td class="num"><strong>1</strong></td>
             <td><strong>Main body &amp; upright mag</strong></td>
             <td><span class="badge b-pla">PLA Yellow (Slot 4)</span></td>
-            <td>11 parts: Receiver (<code>Object_18</code>), chamber (<code>Object_17</code>), <strong>upright zero-support <code>Object_1</code> mag</strong> (10&nbsp;mm brim), <strong><code>Object_19_StraightBarrel</code></strong>, sights &amp; trim (stock bolt rod removed).</td>
+            <td>11 parts: Receiver (<code>Object_18</code>), chamber (<code>Object_17</code>), <strong>upright zero-support <code>Object_1_mag_bandfree</code></strong> (10&nbsp;mm brim, quick-load catch nubs + chamfers + #10 channels), <strong><code>Object_19_StraightBarrel</code></strong>, sights &amp; trim.</td>
           </tr>
           <tr>
             <td class="num"><strong>2</strong></td>
@@ -609,13 +610,13 @@
             <td class="num"><strong>3</strong></td>
             <td><strong>Trigger, mag catch &amp; accents</strong></td>
             <td><span class="badge b-pla">PLA White / Orange (Slots 2 &amp; 5)</span></td>
-            <td><code>Object_21</code> barrel screw + 5-part <code>Assembly</code> (4 walls) with <strong><code>Object_2_crisp_trigger</code></strong>, <strong>wide-band follower</strong>, mag catch (<code>Object_13</code>), and accent trim.</td>
+            <td><code>Object_21</code> barrel screw + 5-part <code>Assembly</code> (4 walls) with <strong><code>Object_2_crisp_trigger</code></strong>, <strong><code>Follower_SpringLoad</code></strong> (quick-load squeeze-latch follower), mag catch (<code>Object_13</code>), and accent trim.</td>
           </tr>
-          <tr>
+          <tr class="rec-row">
             <td class="num"><strong>4</strong></td>
-            <td><strong>Trigger return spring (PETG)</strong></td>
+            <td><strong>Trigger &amp; mag springs (PETG)</strong></td>
             <td><span class="badge b-petg">PETG Red (Slot 3)</span></td>
-            <td>Upgraded high-neutral-torque <strong><code>Object_4</code></strong> (6 walls, concentric) + <code>Object_14</code>.</td>
+            <td>Upgraded high-neutral-torque <strong><code>Object_4</code></strong> (6 walls) + <code>Object_14</code> + <strong>2&times; <code>MagSpring_PETG</code></strong> (11-leg band-free magazine springs for main mag &amp; spare clip; Arachne, 4 walls, concentric; 27&nbsp;m 38&nbsp;s total).</td>
           </tr>
           <tr>
             <td class="num"><strong>5</strong></td>
@@ -627,7 +628,7 @@
             <td class="num"><strong>6</strong></td>
             <td><strong>spare clip</strong></td>
             <td><span class="badge b-pla">PLA (Slots 1, 2, 4)</span></td>
-            <td>By-object spare magazine kit: wide-band follower, <code>Object_27</code> baseplate, and upright zero-support chamfered <code>Object_1</code> mag.</td>
+            <td>By-object spare magazine kit: <strong><code>Follower_SpringLoad</code></strong> (no brim, zero supports), <code>Object_27</code> baseplate, and upright zero-support <strong><code>Object_1_mag_bandfree</code></strong> (10&nbsp;mm brim).</td>
           </tr>
           <tr class="rec-row">
             <td class="num"><strong>7</strong></td>

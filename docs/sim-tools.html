@@ -313,6 +313,8 @@
   </div>
 </nav>
 
+
+
 <header class="hero">
   <div class="container">
     <div class="hero-kicker">SSBAP02 Black &bull; Engineering Toolchain &amp; Methodology</div>
@@ -328,10 +330,6 @@
 </header>
 
 <main class="container">
-
-  <div class="attrib-banner">
-    <strong>Attribution &amp; License:</strong> Non-commercial remix of <strong>SSBAP 02</strong> originally created by <strong>理基 RIKI</strong> on MakerWorld (<a href="https://makerworld.com/en/models/3004670-ssbap-02#profileId-3373864" target="_blank" rel="noopener">Model #3004670</a>). All 3D model files (<code>SSBAP02_Black_clean.3mf</code>) remain under <strong>CC BY-NC 4.0</strong>; original Python simulation tools &amp; documentation are MIT-licensed.
-  </div>
 
   <section class="card">
     <h2>End-to-End Engineering Workflow</h2>
@@ -460,6 +458,12 @@
             <td>2D corotational elastic-plastic network solver with penalty <code>11.15 mm</code> chamber wall contact and a deliberate <code>Fy = 0.30 N</code> mid-span lateral perturbation; integrates exact friction loss <code>W_fric</code> (&mu; = 0.28).</td>
             <td>Proved <code>DiaDart_HotPC_9c</code> stays rock-solid inside <code>Object_17</code> with only <code>1.0 N</code> wall force (<code>0.3%</code> friction loss) and mapped the final <code>~19.3 m/s</code> Pareto frontier.</td>
           </tr>
+          <tr>
+            <td><code>solvers/opt_magspring_corot.py</code></td>
+            <td><span class="badge b-sol">Mag Spring FEA</span></td>
+            <td>Fast vectorized tangent-predictor 2D corotational elastic-plastic solver with Winkler curved-beam concentration, penalty cavity walls (<code>&plusmn;18.1 mm</code>), and exact segment-to-segment coil-gap checks.</td>
+            <td>Engineered the 11-leg full-width <code>MagSpring_PETG</code> (<code>0.43&ndash;2.06 N</code> across 17 darts, <code>0.000%</code> plastic strain, zero wall hits, zero coil inversion).</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -518,6 +522,11 @@
             <td><span class="badge b-gen">Plates 1, 3 &amp; 6</span><br><code>Object_1_follower_wide</code></td>
             <td>Widens the magazine follower&rsquo;s #10 rubber-band channels (<code>1.2 &rarr; 2.2 mm</code>) and deepens side slots (<code>1.0 &rarr; 1.3 mm</code>) alongside the original upright magazine upgrade.</td>
           </tr>
+          <tr>
+            <td><code>generators/build_bandfree_mag.py</code></td>
+            <td><span class="badge b-gen">Plates 1, 3, 4 &amp; 6</span><br><code>MagSpring_PETG</code>, <code>Follower_SpringLoad</code>, <code>Object_1_mag_bandfree</code></td>
+            <td>Generates the complete watertight band-free magazine trio (11-leg spring, top-down zero-support quick-load follower with open spring bay &amp; compliant squeeze-latch, and upright mag with <code>45&deg;</code> self-supporting catch nubs) plus full 17-dart assembly verification plots.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -550,6 +559,11 @@
             <td><code>3mf_pipeline/write_docs.py</code></td>
             <td><span class="badge b-pip">Report Generator</span></td>
             <td>Embeds the comparison chart as base64 into the self-contained <code>SSBAP02_Dart_Velocities.html</code> report and writes the companion <code>SSBAP02_Dart_Velocities.md</code>.</td>
+          </tr>
+          <tr>
+            <td><code>3mf_pipeline/update_bandfree_3mf.py</code></td>
+            <td><span class="badge b-pip">3MF Updater</span></td>
+            <td>Integrates <code>Object_1_mag_bandfree</code> (Plates 1 &amp; 6), <code>Follower_SpringLoad</code> (Plates 3 &amp; 6), and 2&times; <code>MagSpring_PETG</code> (Plate 4) into <code>SSBAP02_Black_clean.3mf</code> while preserving all per-object slicer settings.</td>
           </tr>
         </tbody>
       </table>

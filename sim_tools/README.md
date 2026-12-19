@@ -41,6 +41,7 @@ Every upgrade in `SSBAP02_Black_clean.3mf` went through a four-stage physics-to-
 | `solvers/opt_diadart_pla.py` | Closed-loop 2D network corotational elastic-plastic FEA + Shapely inter-cell gap check | Optimized the 12-cell tapered `DiaDart_PLA_12c` |
 | `solvers/opt_hotpc_const_stress.py` | Symmetric constant-stress √taper (`t(y) ∝ sqrt(|y − b/2|)`) + backtracking Newton-Raphson | Unlocked uniform-strain high-energy diamond arches for Hot PC |
 | `solvers/opt_hotpc_chamber.py` | Elastic-plastic network FEA inside `11.15 mm` penalty walls + `0.30 N` lateral kick & friction integral | Proved `DiaDart_HotPC_9c` buckling stability (`1.0 N` wall force, `0.3%` friction loss) |
+| `solvers/opt_magspring_corot.py` | Vectorized tangent-predictor 2D corotational elastic-plastic FEA + Winkler & coil-gap check | Engineered 11-leg full-width `MagSpring_PETG` (`0.43–2.06 N`, `0.000%` plastic strain, 17-dart capacity) |
 
 ### 2. Parametric CAD & Verification Generators (`generators/`)
 
@@ -54,6 +55,7 @@ Every upgrade in `SSBAP02_Black_clean.3mf` went through a four-stage physics-to-
 | `generators/build_crisp_trigger.py` | `Object_2_crisp_trigger` (P3) | Generates the drop-in crisp-release trigger matched to Plate 3's assembly |
 | `generators/build_straight_barrel.py` | `Object_19_StraightBarrel` (P1) | Machines the clean `12.8 × 5.40 mm` smooth straight bore into `Object_19` |
 | `generators/build_mag_upright_follower.py` | `Object_1_follower_wide` (P1/P3/P6) | Widens follower `#10` rubber-band channels (`1.2 → 2.2 mm`) & side slots (`1.0 → 1.3 mm`) |
+| `generators/build_bandfree_mag.py` | `MagSpring_PETG` (P4), `Follower_SpringLoad` (P3/P6), `Object_1_mag_bandfree` (P1/P6) | Builds the complete watertight band-free magazine system (11-leg spring, compliant squeeze-latch follower, and `45°` quick-load catch nubs) + 17-dart assembly verification |
 
 ### 3. 3MF Assembly & Reporting Pipeline (`3mf_pipeline/`)
 
@@ -62,6 +64,7 @@ Every upgrade in `SSBAP02_Black_clean.3mf` went through a four-stage physics-to-
 | `3mf_pipeline/make_clean_3mf.py` | Consolidates extracted `spec.json` into the clean plate layout while preserving per-object slicer settings |
 | `3mf_pipeline/make_chart_clean.py` | Generates the 180-DPI velocity + stored-energy/permanent-set comparison chart |
 | `3mf_pipeline/write_docs.py` | Builds the self-contained `SSBAP02_Dart_Velocities.html` and `SSBAP02_Dart_Velocities.md` |
+| `3mf_pipeline/update_bandfree_3mf.py` | Integrates `MagSpring_PETG` (2× on P4), `Follower_SpringLoad` (P3/P6), and `Object_1_mag_bandfree` (P1/P6) into `SSBAP02_Black_clean.3mf` |
 
 ---
 
