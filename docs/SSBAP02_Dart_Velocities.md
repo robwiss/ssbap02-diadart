@@ -72,3 +72,4 @@ All tested upgrades are consolidated directly into the 10 plates of `SSBAP02_Bla
 | **8** | Straight Dart PC — 11-cell Tapered Diamond | PC (Slot 6) | 20× **`DiaDart_PC_11c`** (daily PC, `3.57%` strain, `0.20 mm` set, Arachne, 4 walls; dry PC `80 °C`, `8 h`) |
 | **9** | Straight Dart PLA — 12-cell Tapered Diamond | PLA Teal (Slot 1) | 20× **`DiaDart_PLA_12c`** (12-cell tapered `0.74/0.45/0.70`, `9.90 mm` anti-snag tail, Arachne, 4 walls, concentric) |
 | **10** | Hot DiaDart PC — 9-cell Max-Velocity Diamond | PC (Slot 6) | 20× **`DiaDart_HotPC_9c`** (9-cell constant-stress √taper `0.90/0.48/0.90`, hollowed head, `9.90 mm` tail, Arachne, 4 walls; disposable max-send `~19.3 m/s`) |
+| **12** | Band-free mag kit (all new parts) | PLA (Slots 2, 4) + PETG (Slot 3) | Single-plate `by object` upgrade kit: **`Follower_SpringLoad`** (no brim), **`MagSpring_PETG`** (Arachne, 4 walls), and **`Object_1_mag_bandfree`** (`10 mm` brim, zero supports; `1h 14m`) |
