@@ -368,6 +368,8 @@
 
 
 
+
+
 <header class="hero">
   <div class="container">
     <div class="hero-kicker">SSBAP02 Black &bull; Final Clean Build &amp; Performance Reference</div>
@@ -565,9 +567,9 @@
         </div>
         <div class="pf-row pf-prob"><span class="pf-tag">Problem</span>#10 rubber bands stiffen sharply as the magazine fills, making the last few darts hard to load and frequently snapping bands&mdash;while printing <code>Object_1</code> on its side needed messy internal supports and left sharp 90&deg; internal catch-hole edges.</div>
         <div class="pf-row pf-fix"><span class="pf-tag">Change</span>Engineered a complete 100% 3D-printed band-free magazine system (while keeping the widened #10 band channels + barb for backwards compatibility):
-          <strong>(a) <code>MagSpring_PETG</code> (Plate 4, 2&times;, PETG, Arachne, 4 walls):</strong> 11-leg full-width symmetric serpentine leaf spring (<code>106 &times; 33 &times; 8.4 mm</code>, <code>0.88 mm</code> ribbon, <code>R = 0.90 mm</code>, <code>4.17 g</code>) sitting directly on <code>Object_27</code>&rsquo;s flat baseplate floor. Delivers a dead-linear feather-light load curve&mdash;<code>0.43 N</code> on the last dart to just <code>2.06 N</code> (<code>0.46 lbf</code>) at full <strong>17-dart</strong> load (<code>2.44 N</code> in PC)&mdash;with <code>0.000%</code> plastic strain (<code>2.50%</code> conservative Winkler inner-fiber strain, zero permanent set) and zero cavity wall hits (<code>W_max = 34.9 mm &lt; 36.2 mm</code>).
-          <strong>(b) <code>Follower_SpringLoad</code> (Plates 3 &amp; 6, PLA, printed top-face-down, zero supports):</strong> slim <code>5.0 mm</code> anti-tilt follower with an open full-length spring bay + top-bar stop rib and dual in-plane compliant squeeze-latch thumb-tabs (<code>1.32%</code> strain at <code>1.05 mm</code> pinch, <code>1.43 N/side</code>, recessed inside <code>&plusmn;7.70 mm</code> to clear <code>Object_16</code> grip).
-          <strong>(c) <code>Object_1_mag_bandfree</code> (Plates 1 &amp; 6, upright upside-down, 10&nbsp;mm brim, zero supports):</strong> adds dual <code>45&deg;</code> self-supporting quick-load hold-open catch nubs at <code>Z = 70.4 mm</code>&mdash;pull the follower down until it clicks locked, drop <strong>17 darts</strong> straight in with zero resistance, then pinch the tabs to release! Retains the <code>0.45 mm &times; 45&deg;</code> internal catch-hole chamfers and widened #10 band channels.</div>
+          <strong>(a) <code>MagSpring_PETG</code> v2 (Plate 4, 2&times;, &amp; Plate 12, PETG, Arachne, 4 walls, 2&nbsp;mm / 0.35&nbsp;mm-gap priming brim):</strong> 11-leg full-width symmetric serpentine leaf spring (<code>104 &times; 33 &times; 8.4 mm</code>, <code>0.84 mm</code> ribbon, <code>R = 0.82 mm</code>, <code>3.99 g</code>) sitting directly on <code>Object_27</code>&rsquo;s flat baseplate floor. Delivers a dead-linear feather-light load curve&mdash;<code>0.33 N</code> on the last dart to <code>1.67 N</code> (<code>0.38 lbf</code>) at full <strong>16-dart</strong> load (<code>1.71 N</code> locked open)&mdash;with <code>0.000%</code> plastic strain (<code>2.38%</code> conservative Winkler strain, zero permanent set) and zero coil-stacking even with <code>+0.08 mm</code> print thickening. The detached <code>0.35 mm</code>-gap outer priming loop fully primes PETG on Plate 12 before printing the spring and lifts off cleanly with zero peeling.
+          <strong>(b) <code>Follower_SpringLoad</code> v2 (Plates 3, 6 &amp; 12, PLA, Arachne, printed top-face-down, zero supports):</strong> slim <code>5.0 mm</code> anti-tilt follower with an open full-length spring bay + top-bar stop rib and dual front-anchored <code>12.0 mm</code> compliant flex-arms with rearward-extending locking bars (<code>1.6%</code> elastic strain, recessed inside <code>&plusmn;7.80 mm</code> to clear <code>Object_16</code> grip).
+          <strong>(c) <code>Object_1_mag_bandfree</code> v2 (Plates 1, 6 &amp; 12, upright upside-down, 10&nbsp;mm brim, zero supports):</strong> features beefy <code>5.2 mm</code> gusseted <code>44&deg;</code> self-supporting catch blocks with a <code>1.40 mm</code> tall <strong>self-locking upward retaining lip</strong> forming a recessed pocket at <code>Z = 67.4 mm</code>&mdash;upward spring force mechanically traps the follower tab inside the pocket so it can never slip out! Pull down until it clicks locked, drop <strong>16 darts</strong> straight in with zero resistance, then press down <code>1.5 mm</code> and pinch inward to release.</div>
       </div>
 
       <div class="change-item">
@@ -660,7 +662,7 @@
             <td class="num"><strong>12</strong></td>
             <td><strong>Band-free mag kit (all new parts)</strong></td>
             <td><span class="badge b-pla">PLA (Slots 2, 4)</span> <span class="badge b-petg">PETG (Slot 3)</span></td>
-            <td>Single-plate <code>by object</code> upgrade kit: <strong><code>Follower_SpringLoad</code></strong> (no brim, 4 walls), <strong><code>MagSpring_PETG</code></strong> (Arachne, 4 walls, concentric), and <strong><code>Object_1_mag_bandfree</code></strong> (10&nbsp;mm brim, zero supports; 1&nbsp;h 14&nbsp;m total).</td>
+            <td>Single-plate <code>by object</code> upgrade kit: <strong><code>Follower_SpringLoad</code> v2</strong> (Arachne, no brim, 4 walls), <strong><code>MagSpring_PETG</code> v2</strong> (Arachne, 4 walls, 2&nbsp;mm / 0.35&nbsp;mm-gap zero-peel priming brim), and <strong><code>Object_1_mag_bandfree</code> v2</strong> (self-locking hook pocket, 10&nbsp;mm brim, zero supports; 1&nbsp;h 15&nbsp;m total).</td>
           </tr>
         </tbody>
       </table>
