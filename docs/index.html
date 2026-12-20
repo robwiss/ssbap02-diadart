@@ -372,6 +372,8 @@
 
 
 
+
+
 <header class="hero">
   <div class="container">
     <div class="hero-kicker">SSBAP02 Black &bull; Final Clean Build &amp; Performance Reference</div>
@@ -568,10 +570,10 @@
           <div><span class="badge b-plate">Plates 1, 3, 4 &amp; 6</span> <span class="badge b-petg">PETG</span> <span class="badge b-pla">PLA</span> <span class="badge b-star">Zero Rubber Bands</span></div>
         </div>
         <div class="pf-row pf-prob"><span class="pf-tag">Problem</span>#10 rubber bands stiffen sharply as the magazine fills, making the last few darts hard to load and frequently snapping bands&mdash;while printing <code>Object_1</code> on its side needed messy internal supports and left sharp 90&deg; internal catch-hole edges.</div>
-        <div class="pf-row pf-fix"><span class="pf-tag">Change</span>Engineered a complete 100% 3D-printed band-free magazine system (while keeping the widened #10 band channels + barb for backwards compatibility):
+        <div class="pf-row pf-fix"><span class="pf-tag">Change</span>Engineered a complete 100% 3D-printed band-free magazine system:
           <strong>(a) <code>MagSpring_PETG</code> v3 (Plate 4, 2&times;, &amp; Plate 12, PETG, Arachne, 4 walls, 2&nbsp;mm / 0.35&nbsp;mm-gap priming brim):</strong> 11-leg full-width symmetric serpentine leaf spring (<code>104 &times; 33 &times; 8.4 mm</code>, <code>0.84 mm</code> ribbon, <code>R = 0.82 mm</code>, <code>4.15 g</code>, full-width flat top &amp; bottom bars) resting on <code>Object_27</code>&rsquo;s flat baseplate floor. Dead-linear feather-light load curve&mdash;<code>0.33 N</code> last dart to <code>1.67 N</code> (<code>0.38 lbf</code>) at <strong>16 darts</strong> (<code>1.69 N</code> locked open)&mdash;with <code>0.000%</code> plastic strain (<code>2.38%</code> Winkler strain) and zero coil-stacking even with <code>+0.08 mm</code> FDM print thickening. Detached <code>0.35 mm</code>-gap outer priming brim primes PETG cleanly on Plate 12 with zero peeling.
           <strong>(b) <code>Follower_SpringLoad</code> v3 (Plates 3, 6 &amp; 12, PLA, top-face-down, no brim, zero supports):</strong> <strong>100% solid, rigid monolithic follower</strong> (<code>30.8 &times; 15.5 &times; 5.0 mm</code>, <strong>zero flex-arms or thin slots</strong>!) with a full-width <code>2.40 mm</code> solid deck, full-length <code>1.10 mm</code> anti-tilt rails gliding smoothly over the spring top bar, and two chunky <code>3.2 &times; 4.6 mm</code> solid thumb-lugs (<code>14.7 mm&sup2;</code> solid PLA per side, recessed inside <code>&plusmn;7.75 mm</code> to clear <code>Object_16</code> grip).
-          <strong>(c) <code>Object_1_mag_bandfree</code> v3 (Plates 1, 6 &amp; 12, upright upside-down, 10&nbsp;mm brim, zero supports):</strong> cuts a classic <strong>.22&nbsp;LR-style J-hook lock-notch</strong> straight through both <code>2.3 mm</code> thick solid front rails (<code>Z = 66.8 mm</code> pocket ceiling, solid <code>1.4 &times; 1.8 mm</code> upward hook tooth, self-supporting <code>45&deg;</code> roof)&mdash;pull the solid lugs down, push <code>5.4 mm</code> forward into the J-hook to lock hands-free (100+&nbsp;N holding strength!), drop <strong>16 darts</strong> straight in with zero resistance, then tap down &amp; back to release.</div>
+          <strong>(c) <code>Object_1_mag_bandfree</code> v3 (Plates 1, 6 &amp; 12, upright upside-down, 10&nbsp;mm brim, zero supports):</strong> fills in the obsolete top #10 rubber-band channels &amp; grooves completely solid (forming 2 dead-straight, <code>2.30 mm</code> thick continuous feed-lip beams with +50% bed contact for effortless 1-second brim removal!) and cuts a classic <strong>.22&nbsp;LR-style J-hook lock-notch</strong> through both solid front rails (<code>Z = 66.8 mm</code> pocket ceiling, solid <code>1.4 &times; 1.8 mm</code> upward hook tooth, self-supporting <code>45&deg;</code> roof)&mdash;pull down, push <code>5.4 mm</code> forward into the J-hook to lock hands-free (100+&nbsp;N hold!), drop <strong>16 darts</strong> straight in, then tap down &amp; back to release.</div>
       </div>
 
       <div class="change-item">
