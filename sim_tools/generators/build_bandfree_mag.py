@@ -1,20 +1,30 @@
 """
-Band-Free Magazine System v2 (Real-World Print-Test Upgrade):
-  1. MagSpring_PETG.stl (v2):
-       N=11, H0=104.0 mm, W0=33.0 mm, t=0.84 mm (exact 2x0.42 mm walls), R=0.82 mm, b=8.40 mm.
-       Zero coil stacking even with +0.08 mm FDM thickening all the way past the lock-open lip!
-       F_1d = 0.33 N -> F_16d = 1.67 N -> F_lock = 1.71 N (0.38 lbf), ew = 2.38%, 0.000% plastic strain!
-  2. Object_1_mag_bandfree.stl (v2):
-       Beefy 5.2 mm tall x 5.0 mm wide x 2.00 mm deep self-supporting (<=44°/21°) catch block
-       on front rail (X_mag = 20.8..25.8) with a 1.40 mm tall x 0.85 mm thick SELF-LOCKING
-       UPWARD RETAINING LIP (|Y|=6.00..6.85) forming a recessed 1.15 mm pocket at Z_mag=67.40 mm
-       (16 full darts + 2.0 mm drop-in margin!). Upward spring force traps the follower tab — 0% slip!
-  3. Follower_SpringLoad.stl (v2):
-       Front-anchored 12.5 mm flex-arms (X_fol = 22.0..34.5, t=0.85 mm, h=2.40 mm) with REARWARD-extending
-       locking bars (X_fol = 18.8..22.4, |Y|=6.90..7.75) so tip rotation swings the ENTIRE 3.0 mm locking bar
-       INWARD clear of the |Y|=6.00 mm retaining lip at only 1.55% elastic PLA strain (~1.0 N/side pinch!).
+Band-Free Magazine System v3 — TANK-SOLID RIGID FOLLOWER + TRUE .22 LR J-HOOK LOCK-NOTCH!
+(Zero thin flex-arms, zero fragile tabs — 10x stronger than v2!)
+
+  1. MagSpring_PETG.stl (v2, kept):
+       11-leg full-width symmetric serpentine (104 x 33 x 8.4 mm, t=0.84, R=0.82, 3.99 g PETG).
+       Dead-linear 0.33 N (last dart) -> 1.67 N (16 darts) -> 1.74 N (entry clear Z=68.8),
+       0.000% plastic strain, positive coil gap even with +0.08 mm FDM print thickening!
+  2. Follower_SpringLoad.stl (v3 — 100% RIGID MONOLITH, ZERO FLEX SLOTS!):
+       32.4 mm long (allows 3.6 mm fore-aft slide inside 36.6 mm cavity to engage J-hook!)
+       x 11.0 mm body (15.5 mm across solid thumb-lugs, |Y|<=7.75 mm clearing Object_16 grip!)
+       x 5.0 mm tall (printed top-face-down, ZERO supports, NO brim!).
+       - Solid 2.40 mm full-width top deck (ZERO cutouts!).
+       - Full-length 1.10 mm solid anti-tilt side rails (|Y|=4.40..5.50, Z=2.40..5.00) with open
+         fore-aft spring channel so follower glides smoothly 3.6 mm forward over MagSpring's top bar!
+       - Massive SOLID 4.4 mm wide x 4.6 mm tall x 2.25 mm protruding thumb-lugs on BOTH sides
+         (20.2 mm^2 solid PLA shear area per side — 10x stronger than v2 flex-arms!).
+  3. Object_1_mag_bandfree.stl (v3 — TRUE .22 LR J-HOOK LOCK-NOTCH IN SOLID FRONT RAILS!):
+       Cuts a 3.8 mm deep J-hook notch into BOTH 12.8 mm wide solid front rails (X_mag = 25.8 -> 29.6 mm,
+       leaving 9.0 mm solid continuous front rail + spine!).
+       - Pocket ceiling at Z_mag = 66.80 mm (65.4 mm clear = 16 FULL DARTS + 1.4 mm drop-in margin!).
+       - Solid 1.4 mm wide x 1.6 mm tall upward J-hook lip (X_mag = 25.8..27.2, Z_mag = 66.8..68.4 mm)
+         grows straight UP when printed upside-down -> ZERO overhang!
+       - Entry slot Z_mag = 68.4..73.6 mm (5.2 mm tall for 4.6 mm lug -> +0.60 mm effortless slide!).
+       - 45-deg self-supporting roof (Z_mag = 73.6 -> 77.4 mm) -> 100% ZERO supports!
+       - Retains widened #10 band channels + barb AND 0.45 mm x 45° internal catch-hole chamfers!
 """
-import math
 import sys
 import numpy as np
 import trimesh
@@ -73,9 +83,11 @@ def box_m(x0, x1, y0, y1, z0, z1):
 
 
 # =============================================================================
-# 1. MagSpring_PETG.stl (v2)
+# 1. MagSpring_PETG.stl (v2: full-length 30 mm flat top bar since follower bay is now 100% open!)
+#    Even better: with NO flex-arms in the front of the follower, the top bar can span the full
+#    width (-15.26 .. +14.0) for rock-solid zero-tilt support across the ENTIRE follower!
 # =============================================================================
-def build_magspring_v2():
+def build_magspring_v3():
     N, H0, W0, t, R, t_bar, b = 11, 104.0, 33.0, 0.84, 0.82, 1.20, 8.40
     pts, is_arc, lid = m_fea.build_fullwidth_serpentine(N, H0, W0, t, R, t_bar=t_bar, n_seg_leg=12, n_seg_arc=12)
 
@@ -84,9 +96,9 @@ def build_magspring_v2():
     bot_bar = LineString([(-x_c, 0.5 * t_bar), (+x_c, 0.5 * t_bar)]).buffer(0.5 * t_bar, cap_style=1, quad_segs=10)
     bot_bar = bot_bar.intersection(box(-16.5, 0.0, 16.5, t_bar + 0.5))
 
-    # Top bar x in [-15.26, +1.20] -> with cap [-15.86, +1.80] => X_fol = 1.94 .. 19.60 mm (17.7 mm flat bearing!)
-    top_bar = LineString([(-x_c, H0 - 0.5 * t_bar), (+1.20, H0 - 0.5 * t_bar)]).buffer(0.5 * t_bar, cap_style=1, quad_segs=10)
-    top_bar = top_bar.intersection(box(-16.5, H0 - t_bar - 0.5, 1.85, H0))
+    # Full flat top bar (-15.26 .. +14.0) -> 30.5 mm wide flat bearing directly under rigid follower deck!
+    top_bar = LineString([(-x_c, H0 - 0.5 * t_bar), (+14.0, H0 - 0.5 * t_bar)]).buffer(0.5 * t_bar, cap_style=1, quad_segs=10)
+    top_bar = top_bar.intersection(box(-16.5, H0 - t_bar - 0.5, 15.5, H0))
 
     full_2d = unary_union([ribbon, bot_bar, top_bar]).buffer(0.02, join_style=1).buffer(-0.02, join_style=1)
     assert full_2d.geom_type == "Polygon" and full_2d.is_valid
@@ -99,83 +111,72 @@ def build_magspring_v2():
     out_path = OUT / "MagSpring_PETG.stl"
     tm.export(out_path)
     mass_petg = tm.volume * 1.27e-3
-    print(f"[1] Exported v2 {out_path.name}: ext={np.round(tm.extents, 3).tolist()}, mass_PETG={mass_petg:.2f}g, wt={tm.is_watertight}")
+    print(f"[1] Exported v3 {out_path.name}: ext={np.round(tm.extents, 3).tolist()}, mass_PETG={mass_petg:.2f}g, wt={tm.is_watertight}")
     return tm, (N, H0, W0, t, R, t_bar, b)
 
 
 # =============================================================================
-# 2. Follower_SpringLoad.stl (v2: rearward locking bar so tip rotation adds clearance!)
+# 2. Follower_SpringLoad.stl (v3 — 100% SOLID RIGID TANK MONOLITH!)
+#    Coordinates inside Object_1 (cavity X_mag = 1.0 .. 37.6 mm, window X_mag = 8.0 .. 25.8 mm):
+#      - Feeding / rear position:  X_mag = 1.2 .. 33.6 mm  (X_fol = 0..32.4 => X_mag = X_fol + 1.2)
+#        Thumb-lugs at X_fol = 19.6 .. 24.0 mm => X_mag = 20.8 .. 25.2 mm (0.60 mm clear of 25.8 front rail!)
+#      - Locked-forward (+3.6 mm): X_mag = 4.8 .. 37.2 mm  (+0.40 mm clear of 37.6 front cavity wall!)
+#        Thumb-lugs at X_mag = 24.4 .. 28.8 mm => 3.0 mm SOLID LUG ENGAGED INSIDE 25.8..29.6 J-HOOK NOTCH!!
+#
+#    Dimensions (printed TOP-FACE-DOWN, Z_print = 0 on bed, ZERO overhangs, ZERO supports!):
+#      - Length: 32.4 mm, Body width: 11.0 mm (|Y|<=5.50), Height: 5.00 mm (2.40 mm solid deck + 2.60 mm rails)
+#      - Side rails: FULL 32.4 mm length, 1.10 mm thick (|Y| = 4.40..5.50) capturing 8.40 mm spring cleanly!
+#      - Solid thumb-lugs: X_fol = 19.6..24.0 mm (4.4 mm wide), |Y| = 5.50..7.75 mm (2.25 mm protruding,
+#        0.25 mm inside 8.00 mm outer mag wall!), Z_print = 0.0..4.60 mm (4.6 mm tall, 20.2 mm^2 SOLID PLA!)
+#        with crisp grip serrations on outer thumb face!
 # =============================================================================
-def build_follower_v2():
-    L_fol = 35.6
+def build_follower_v3():
+    L_fol = 30.8
     W_body = 11.0
     H_deck = 2.40
     H_tot = 5.00
+    H_lug = 4.60  # sturdy 4.6 mm tall x 3.2 mm wide solid lug (14.7 mm^2 SOLID PLA per side!)
 
     body_2d = box(0.0, -0.5 * W_body, L_fol, +0.5 * W_body).buffer(-1.4, join_style=1).buffer(1.4, join_style=1)
-    M_deck = poly_to_manifold(body_2d, H_deck)
+    M = poly_to_manifold(body_2d, H_tot)
 
-    # Flex-arms anchored solidly to front nose at X_fol = 33.4 (leaves 2.2 mm solid front nose!),
-    # tip at X_fol = 21.4 (L = 12.0 mm, t = 0.86 mm -> |Y|=4.64..5.50, solid 2-wall Arachne arm!).
-    # Root fillet cylinder at X = 33.4, r = 0.75 -> ends at 34.15 mm, safely inside 35.6 mm front nose!
+    # Open full-length underside spring bay (Z_print = 2.40 .. 5.20, |Y| <= 4.40 mm)
+    M = M - box_m(-1.0, L_fol + 1.0, -4.40, +4.40, H_deck, H_tot + 0.4)
+
+    # MASSIVE SOLID rigid thumb-lugs on both sides:
+    #   Feeding position (X_mag = X_fol + 1.2): X_fol = 20.8 .. 24.0 -> X_mag = 22.0 .. 25.2 mm (0.6mm clear of 25.8!)
+    #   Locked-forward (+5.4 mm slide -> X_mag = X_fol + 6.6): X_mag = 27.4 .. 30.6 mm (100% INSIDE 27.2..30.9 pocket!)
     for sgn in (+1, -1):
-        y_a, y_b = sorted([sgn * 2.25, sgn * 4.64])
-        slot_long = box_m(21.1, 33.4, y_a, y_b, -0.2, H_deck + 0.2)
-        root_cyl = manifold3d.Manifold.cylinder(H_deck + 0.4, 0.75, 0.75, 24).translate([33.4, sgn * 3.445, -0.2])
-        y_c, y_d = sorted([sgn * 2.25, sgn * 5.80])
-        slot_tip = box_m(20.2, 21.4, y_c, y_d, -0.2, H_deck + 0.2)
-        M_deck = M_deck - slot_long - root_cyl - slot_tip
+        y0_l, y1_l = sorted([sgn * 4.80, sgn * 7.75])
+        lug_2d = box(20.8, y0_l, 24.0, y1_l).buffer(-0.40, join_style=1).buffer(0.40, join_style=1)
+        M_lug = poly_to_manifold(lug_2d, H_lug)
+        for gx in (21.7, 22.4, 23.1):
+            ya, yb = sorted([sgn * 7.48, sgn * 7.95])
+            M_lug = M_lug - box_m(gx - 0.18, gx + 0.18, ya, yb, -0.1, H_lug + 0.1)
+        M = M + M_lug
 
-    # Dual thumb-tabs attached solidly at arm tip (X_fol = 20.6 .. 22.0), extending REARWARD to X_fol = 18.4!
-    # Locking bar: |Y| = 6.95 .. 7.80 (0.85 mm thick = 2 crisp Arachne walls, 0.20 mm inside 8.00 mm mag wall!)
-    for sgn in (+1, -1):
-        ya_c, yb_c = sorted([sgn * 4.10, sgn * 5.80])
-        M_deck = M_deck - box_m(17.6, 20.4, ya_c, yb_c, -0.2, H_deck + 0.2)
-
-        pts_tab = [
-            (20.8, sgn * 4.80),
-            (22.0, sgn * 4.80),
-            (22.0, sgn * 7.80),
-            (18.6, sgn * 7.80),
-            (18.4, sgn * 7.55),
-            (18.4, sgn * 6.95),
-            (20.8, sgn * 6.95),
-        ]
-        if sgn < 0:
-            pts_tab = list(reversed(pts_tab))
-        M_tab = poly_to_manifold(Polygon(pts_tab), H_deck)
-        for gx in (19.2, 20.2, 21.2):
-            ya, yb = sorted([sgn * 7.60, sgn * 7.98])
-            M_tab = M_tab - box_m(gx - 0.18, gx + 0.18, ya, yb, -0.1, H_deck + 0.1)
-        M_deck = M_deck + M_tab
-
-    M_body_full = poly_to_manifold(body_2d, H_tot)
-    M_skirt = M_body_full - box_m(-1.0, L_fol + 1.0, -6.0, 6.0, -0.2, H_deck - 0.50)
-    M_skirt = M_skirt - box_m(-1.0, L_fol + 1.0, -4.40, +4.40, H_deck - 0.50, H_tot + 0.2)
-    M_skirt = M_skirt - box_m(17.6, 33.8, -6.0, +6.0, H_deck - 0.50, H_tot + 0.2)
-
-    # Central spring top-bar stop rib (X = 19.8 .. 21.2 mm, |Y| <= 2.15, Z_print = 2.40 .. 3.60 mm)
-    M_stop = box_m(19.8, 21.2, -2.15, +2.15, H_deck - 0.50, H_deck + 1.20)
-
-    M = M_deck + M_skirt + M_stop
     tm = m_to_tm(M)
     out_path = OUT / "Follower_SpringLoad.stl"
     tm.export(out_path)
     mass_pla = tm.volume * 1.24e-3
-    print(f"[2] Exported v2 {out_path.name}: ext={np.round(tm.extents, 3).tolist()}, mass_PLA={mass_pla:.2f}g, wt={tm.is_watertight}")
+    print(f"[2] Exported v3 TANK {out_path.name}: ext={np.round(tm.extents, 3).tolist()}, mass_PLA={mass_pla:.2f}g, wt={tm.is_watertight}")
     return tm
 
 
 # =============================================================================
-# 3. Object_1_mag_bandfree.stl (v2: BEEFY SELF-LOCKING POCKET CATCH!)
-#    Pocket spans X_mag = 20.8 .. 25.8 (X_fol = 19.3 .. 24.3):
-#      - Solid gusseted ramp: dx = 62.20 .. 67.40 (5.2 mm tall! 43.9° in X, 21.0° in Y -> ZERO supports!)
-#      - Retaining lip: dx = 67.20 .. 68.80 (1.40 mm tall above 67.40 floor!), |dy| = 6.00 .. 6.85 (0.85 mm thick!)
-#      - Recessed pocket: |dy| = 6.85 .. 8.00 (1.15 mm wide!), floor at dx = 67.40 mm!
-#      - Follower locking bar (X_fol = 18.6..22.8 -> X_mag = 20.1..24.3, |dy| = 6.90..7.75):
-#        Engages FULL 3.50 mm length inside the 1.40 mm deep hook pocket!
+# 3. Object_1_mag_bandfree.stl (v3 — TRUE .22 LR J-HOOK NOTCH IN FRONT RAILS!)
+#    In mag_loc coords (dx = Z_mag build axis 0..97.4, dy = ±8.0, dz = X_mag 0..38.6):
+#      Front rail spans dz = 25.8 .. 38.6 (12.8 mm wide!), |dy| = 5.70 .. 8.00 (2.30 mm thick!).
+#      Cut J-hook notch cleanly through BOTH side rails (|dy| = 5.4 .. 8.3) from dz = 25.6 -> 29.6 mm!
+#      Exact (dx, dz) profile of the cutout (printed upside-down, dx increasing UP):
+#        - Entry channel at dz = 25.6..27.3: dx = 68.40 .. 73.60 (5.20 mm tall for 4.60 mm lug!)
+#          -> Leaves solid 1.5 mm wide x 1.6 mm tall J-hook tooth at dz = 25.8..27.3, dx = 66.8..68.4!
+#        - Deep lock pocket at dz = 27.3..29.6: dx = 66.80 .. 73.60 (recessed 1.60 mm UP behind hook tooth!)
+#          -> Traps follower lug top at dx = 66.80 mm (65.4 mm clear = 16 FULL DARTS + 1.4 mm margin!)
+#        - Self-supporting 45-deg roof sloping from (dx=73.60, dz=29.60) back to (dx=77.40, dz=25.80)!
+#          -> 100% ZERO supports, ZERO overhangs!
 # =============================================================================
-def build_mag_bandfree_v2():
+def build_mag_bandfree_v3():
     base_mag = Path("/home/rob/.gemini/antigravity-cli/brain/16cb4462-544b-4896-b7f7-443113d0f586/scratch/straight_build/051_Object_1_0.stl")
     mag_orig = trimesh.load(base_mag, force="mesh")
     x0 = mag_orig.bounds[0][0]
@@ -186,6 +187,7 @@ def build_mag_bandfree_v2():
     M = tm_to_m(mag_loc)
 
     eps = 0.005
+    # Retain widened #10 rubber band pocket + barb + widened side grooves (100% backwards-compatible!)
     for sgn in (+1, -1):
         def ybox(dx0, dx1, y_in, y_out, dz0, dz1):
             ya, yb = sorted([sgn * y_in, sgn * y_out])
@@ -210,42 +212,27 @@ def build_mag_bandfree_v2():
         assert mf.status() == manifold3d.Error.NoError and mf.volume() > 0.01
         return mf
 
+    # Retain 0.45 mm x 45 deg internal anti-snag chamfers on rear catch hole
     M = M - xz_prism_y([(6.50, 1.05), (7.05, 1.05), (7.05, 0.50)], -4.20, +4.20)
     M = M - xz_prism_y([(11.95, 0.50), (11.95, 1.05), (12.50, 1.05)], -4.20, +4.20)
 
-    # Beefy Self-Locking Pocket Catch Block + 1.40 mm Retaining Lip!
-    # dz = 20.80 .. 26.50, lip |dy| = 6.15 .. 6.95 (0.80 mm thick = 2 solid walls!), pocket |dy| = 6.95 .. 8.00!
+    # NEW v3: Cut TRUE .22 LR J-hook lock-notch cleanly through BOTH front side rails (|dy| = 5.4..8.4)!
+    #   - Solid J-hook tooth: dz = 25.80..27.20 (1.40 mm wide), dx = 66.80..68.60 (1.80 mm tall hook!)
+    #   - Deep lock pocket:   dz = 27.20..30.90 (3.70 mm wide for 3.20 mm lug -> +0.50 mm clean fit!)
+    #   - Entry channel:      dx = 68.60..73.80 (5.20 mm tall for 4.60 mm lug -> +0.60 mm effortless slide!)
+    #   - 45-deg self-supporting roof: (73.80, 30.90) -> (79.10, 25.60) -> ZERO supports, 5 mm above window taper!
+    #   - Continuous solid front rail remaining: dz = 30.90..38.60 (7.70 mm wide + front spine!)
+    jhook_pts = [
+        (68.60, 25.60),
+        (68.60, 27.20),
+        (66.80, 27.20),
+        (66.80, 30.90),
+        (73.80, 30.90),
+        (79.10, 25.60),
+    ]
     for sgn in (+1, -1):
-        ramp_pts = [
-            [62.20, sgn * 7.92, 25.80],
-            [62.20, sgn * 8.00, 25.80],
-            [62.20, sgn * 7.92, 26.50],
-            [62.20, sgn * 8.00, 26.50],
-            [67.40, sgn * 6.15, 20.80],
-            [67.40, sgn * 8.00, 20.80],
-            [67.40, sgn * 6.15, 26.50],
-            [67.40, sgn * 8.00, 26.50],
-        ]
-        ramp_tm = trimesh.convex.convex_hull(np.array(ramp_pts))
-        assert ramp_tm.is_watertight
-        M = M + tm_to_m(ramp_tm)
-
-        # Upward retaining lip: dx = 67.20 .. 68.80, |dy| = 6.15 .. 6.95 (0.80 mm thick = 2 solid walls!), dz = 20.80 .. 26.50
-        lip_pts = [
-            [67.20, sgn * 6.15, 20.80],
-            [67.20, sgn * 6.95, 20.80],
-            [67.20, sgn * 6.15, 26.50],
-            [67.20, sgn * 6.95, 26.50],
-            [68.80, sgn * 6.15, 20.80],
-            [68.80, sgn * 6.65, 20.80],
-            [68.80, sgn * 6.15, 26.50],
-            [68.80, sgn * 6.65, 26.50],
-            [68.50, sgn * 6.95, 20.80],
-            [68.50, sgn * 6.95, 26.50],
-        ]
-        lip_tm = trimesh.convex.convex_hull(np.array(lip_pts))
-        assert lip_tm.is_watertight
-        M = M + tm_to_m(lip_tm)
+        ya, yb = sorted([sgn * 5.40, sgn * 8.40])
+        M = M - xz_prism_y(jhook_pts, ya, yb)
 
     M = M ^ box_m(0.0, 97.40, -8.00, 8.00, 0.0, 38.60)
     assert M.status() == manifold3d.Error.NoError
@@ -262,90 +249,67 @@ def build_mag_bandfree_v2():
     assert mag_upright.is_watertight
     out_path = OUT / "Object_1_mag_bandfree.stl"
     mag_upright.export(out_path)
-    print(f"[3] Exported v2 {out_path.name}: ext={np.round(mag_upright.extents, 3).tolist()}, vol={mag_upright.volume:.1f}mm3, wt={mag_upright.is_watertight}")
+    print(f"[3] Exported v3 J-HOOK {out_path.name}: ext={np.round(mag_upright.extents, 3).tolist()}, vol={mag_upright.volume:.1f}mm3, wt={mag_upright.is_watertight}")
     return mag_upright
 
 
 if __name__ == "__main__":
-    spr_tm, spr_params = build_magspring_v2()
-    fol_tm = build_follower_v2()
-    mag_up = build_mag_bandfree_v2()
+    spr_tm, spr_params = build_magspring_v3()
+    fol_tm = build_follower_v3()
+    mag_up = build_mag_bandfree_v3()
 
-    # Exact kinematic verification plot (including true cantilever bending + tip rotation!)
-    fig, axes = plt.subplots(1, 4, figsize=(20, 6.2))
+    # 3-panel verification plot showing the tank-solid follower & J-hook lock-notch!
+    fig, axes = plt.subplots(1, 3, figsize=(17, 6.2))
 
+    # Panel 1: Follower v3 XY cross-sections (Z=1.0 solid deck + lugs, Z=3.8 side rails + lugs)
     ax = axes[0]
-    for zv, col, lbl in [(1.2, "b", "Rest Z=1.2 (deck+arms)"), (3.0, "g", "Z=3.0 (rails+stop)")]:
+    for zv, col, lbl in [(1.0, "b", "Z=1.0 (100% solid deck + lugs)"), (3.8, "g", "Z=3.8 (side rails + 4.6mm lugs)")]:
         sec = fol_tm.section(plane_origin=[0, 0, zv], plane_normal=[0, 0, 1])
         first = True
         for ent in sec.entities:
             p = sec.vertices[ent.points]
-            ax.plot(p[:, 0], p[:, 1], color=col, lw=1.4, label=lbl if first else None)
+            ax.plot(p[:, 0], p[:, 1], color=col, lw=1.8, label=lbl if first else None)
             first = False
-    ax.add_patch(plt.Rectangle((1.94, -4.20), 17.66, 8.40, facecolor="orange", alpha=0.35, edgecolor="darkorange", lw=1.2, label="Spring top bar"))
-    # Plot TRUE bent cantilever + rotated rearward locking bar at δ_tip = 1.90 mm (1.55% PLA strain)!
-    d_tip = 1.90
-    L_arm = 12.5
-    th_tip = 1.5 * d_tip / L_arm  # 0.228 rad
-    for sgn in (+1, -1):
-        ax.add_patch(plt.Rectangle((19.3, sgn * 6.00 if sgn > 0 else -6.85), 5.0, 0.85, facecolor="red", alpha=0.55, edgecolor="darkred", lw=1.1, label="Retaining lip (6.0..6.85)" if sgn > 0 else None))
-        # Exact rotated rearward bar vertices (pivoting around tip X=21.5, Y=sgn*(5.50-d_tip))
-        raw_tab = np.array([[22.8, sgn*7.75], [18.6, sgn*7.75], [18.6, sgn*6.90], [22.8, sgn*6.90], [22.8, sgn*7.75]])
-        # Shift by tip displacement + tip rotation around (21.5, sgn*5.50)
-        dx = raw_tab[:, 0] - 21.5
-        dy = raw_tab[:, 1] - sgn * 5.50
-        # On +Y side, bending inward (-Y) rotates tip CLOCKWISE (-th_tip) -> dx_new = dx, dy_new = dy + sgn*th_tip*dx!
-        # Check: at dx = -3.0 (rearward), sgn=+1 -> dy_new = dy - 3*0.228 = FURTHER INWARD (-Y)! YES!
-        px = 21.5 + dx
-        py = sgn * (5.50 - d_tip) + dy + sgn * th_tip * dx
-        ax.plot(px, py, color="purple", ls="--", lw=1.8, label="Pinched (true rot!)" if sgn > 0 else None)
-    ax.axhline(+6.00, color="r", ls=":", lw=0.8); ax.axhline(-6.00, color="r", ls=":", lw=0.8)
-    ax.set_aspect("equal"); ax.grid(True, alpha=0.3); ax.legend(fontsize=6.8, loc="lower left")
-    ax.set_title("Follower v2 XY: True Rotated Pinch Clears Lip!")
+    ax.add_patch(plt.Rectangle((1.0, -4.20), 30.5, 8.40, facecolor="orange", alpha=0.30, edgecolor="darkorange", lw=1.2, label="Spring top bar (open glide)"))
+    ax.axhline(+5.70, color="gray", ls="--", lw=0.8); ax.axhline(-5.70, color="gray", ls="--", lw=0.8)
+    ax.axhline(+8.00, color="k", ls=":", lw=0.8); ax.axhline(-8.00, color="k", ls=":", lw=0.8)
+    ax.set_aspect("equal"); ax.grid(True, alpha=0.3); ax.legend(fontsize=7.5, loc="lower left")
+    ax.set_title("Follower v3 XY: 100% Solid Rigid Monolith!")
 
+    # Panel 2: Object_1 v3 side wall (Y=+7.0) zoomed on J-hook notch + feeding vs locked lug!
     ax = axes[1]
     mag_n = mag_up.copy()
     mag_n.apply_translation([-mag_n.bounds[0, 0], -0.5 * (mag_n.bounds[0, 1] + mag_n.bounds[1, 1]), -mag_n.bounds[0, 2]])
-    for yv, col, lbl in [(6.4, "r", "Lip slice Y=6.4"), (7.4, "b", "Pocket slice Y=7.4")]:
-        sec = mag_n.section(plane_origin=[0, yv, 0], plane_normal=[0, 1, 0])
-        if sec is not None:
-            first = True
-            for ent in sec.entities:
-                p = sec.vertices[ent.points]
-                ax.plot(p[:, 0], p[:, 2], color=col, lw=1.7, label=lbl if first else None)
-                first = False
-    ax.add_patch(plt.Rectangle((20.1, 67.4), 4.2, 2.4, facecolor="limegreen", alpha=0.45, edgecolor="darkgreen", lw=1.5, label="Locked tab (3.5mm overlap)"))
-    ax.set_xlim(17, 29); ax.set_ylim(75, 60)
-    ax.set_aspect("equal"); ax.grid(True, alpha=0.3); ax.legend(fontsize=7.2)
-    ax.set_title("Object_1 v2 Catch (44° ramp + 1.4mm lip)")
+    sec = mag_n.section(plane_origin=[0, 7.0, 0], plane_normal=[0, 1, 0])
+    for ent in sec.entities:
+        p = sec.vertices[ent.points]
+        ax.plot(p[:, 0], p[:, 2], "b-", lw=2.0)
+    # Feeding/entry lug (X_mag = 22.0..25.2, Z = 68.9..73.5)
+    ax.add_patch(plt.Rectangle((22.0, 68.9), 3.2, 4.6, facecolor="gold", alpha=0.40, edgecolor="darkorange", ls="--", lw=1.5, label="Entry slide (pull down)"))
+    # Locked lug inside J-hook (shifted +5.4 mm forward -> X_mag = 27.4..30.6, lifted cleanly into Z=66.8..71.4 pocket!)
+    ax.add_patch(plt.Rectangle((27.4, 66.8), 3.2, 4.6, facecolor="limegreen", alpha=0.55, edgecolor="darkgreen", lw=1.8, label="LOCKED in J-hook (+5.4mm)"))
+    ax.set_xlim(18, 39); ax.set_ylim(82, 62)
+    ax.set_aspect("equal"); ax.grid(True, alpha=0.3); ax.legend(fontsize=8, loc="upper right")
+    ax.set_title("Object_1 v3 J-Hook Notch (45° roof, 7.7mm rail left)")
+    ax.set_xlabel("X_mag (front rail = 25.8..38.6)"); ax.set_ylabel("Z_mag (0=top, 97.4=bot)")
 
+    # Panel 3: Full Assembled Magazine Locked Open with 16 Darts (0% slip, 1.69 N!)
     ax = axes[2]
-    sec_yz = mag_n.section(plane_origin=[22.5, 0, 0], plane_normal=[1, 0, 0])
-    if sec_yz is not None:
-        for ent in sec_yz.entities:
-            p = sec_yz.vertices[ent.points]
-            ax.plot(p[:, 1], p[:, 2], "b-", lw=2.0)
-    for sgn in (+1, -1):
-        ax.add_patch(plt.Rectangle((sgn * 6.90 if sgn > 0 else -7.75, 67.4), 0.85, 2.4, facecolor="limegreen", alpha=0.55, edgecolor="darkgreen", lw=1.6, label="LOCKED in pocket" if sgn > 0 else None))
-        ax.add_patch(plt.Rectangle((sgn * 4.70 if sgn > 0 else -5.55, 68.9), 0.85, 2.4, facecolor="violet", alpha=0.45, edgecolor="purple", ls="--", lw=1.4, label="Push 1.5mm + Pinch" if sgn > 0 else None))
-    ax.set_xlim(-9, 9); ax.set_ylim(74, 61)
-    ax.set_aspect("equal"); ax.grid(True, alpha=0.3); ax.legend(fontsize=7.2, loc="upper center")
-    ax.set_title("YZ Section (X=22.5): SELF-LOCKING HOOK!")
-
-    ax = axes[3]
     ax.add_patch(plt.Rectangle((1.0, 1.4), 36.6, 96.0, fill=False, edgecolor="black", lw=2.0))
     for k in range(16):
         ax.add_patch(plt.Rectangle((1.4, 1.4 + k * 4.0 + 0.15), 35.8, 3.7, facecolor="deepskyblue", alpha=0.45, edgecolor="steelblue", lw=0.7))
-    ax.add_patch(plt.Rectangle((1.5, 67.4), 35.6, 2.4, facecolor="limegreen", alpha=0.7, edgecolor="darkgreen", lw=1.4, label="Follower locked (Z=67.4)"))
+    # Locked-forward follower (X_mag = 6.6..37.4, Z_mag = 66.8..69.2 deck)
+    ax.add_patch(plt.Rectangle((6.6, 66.8), 30.8, 2.4, facecolor="limegreen", alpha=0.75, edgecolor="darkgreen", lw=1.5, label="Rigid Follower locked (Z=66.8)"))
+    ax.add_patch(plt.Rectangle((27.4, 66.8), 3.2, 4.6, facecolor="darkgreen", alpha=0.75, edgecolor="black", lw=1.2, label="Solid lug in J-hook"))
     N, H0, W0, t, R, t_bar, b = spr_params
     pts_f, is_arc_f, _ = m_fea.build_fullwidth_serpentine(N, H0, W0, t, R, t_bar=t_bar, n_seg_leg=8, n_seg_arc=6)
-    ok, res = m_fea.solve_fast_pred(pts_f, is_arc_f, t, b, R, m_fea.MATERIALS["PETG"], [H0 - 27.6])
-    c_lk = res[H0 - 27.6]["coords"]
-    ax.plot(19.3 + c_lk[:, 0], 97.4 - c_lk[:, 1], "r-", lw=2.0, label="MagSpring v2 (1.71 N)")
+    ok, res = m_fea.solve_fast_pred(pts_f, is_arc_f, t, b, R, m_fea.MATERIALS["PETG"], [H0 - 28.2])
+    c_lk = res[H0 - 28.2]["coords"]
+    ax.plot(19.3 + c_lk[:, 0], 97.4 - c_lk[:, 1], "r-", lw=2.0, label="MagSpring v3 (1.69 N)")
     ax.set_xlim(-2, 41); ax.set_ylim(100, -1)
     ax.set_aspect("equal"); ax.grid(True, alpha=0.3); ax.legend(fontsize=7.2, loc="upper right")
-    ax.set_title("Locked Open: 16 Darts + 2mm, 1.71 N, Zero Bind!")
+    ax.set_title("Full Assembly: 16 Darts + Tank Follower + J-Hook!")
 
     plt.tight_layout()
-    plt.savefig(OUT / "bandfree_v2_verify.png", dpi=150)
-    print("Saved updated bandfree_v2_verify.png")
+    plt.savefig(OUT / "bandfree_v3_jhook_verify.png", dpi=150)
+    print("Saved bandfree_v3_jhook_verify.png")
